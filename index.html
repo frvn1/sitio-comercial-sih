@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NBA STORE</title>
+    <link rel="stylesheet" href="estilo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>NBA STORE</h1>
+        <nav>
+            <a href="index.html" class="active">Inicio</a>
+            <a href="nosotros.html">Nosotros</a>
+            <a href="contacto.html">Contacto</a>
+            <div class="carrito-icono" id="carrito-btn">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="contador-carrito">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CARRITO -->
+    <div class="carrito" id="carrito">
+        <h3>🛒 Tu carrito</h3>
+        <div id="lista-carrito"></div>
+        <p id="total">Total: $0</p>
+        <button id="vaciar-carrito">Vaciar carrito</button>
+        <button id="cerrar-carrito">Cerrar</button>
+    </div>
+
+    <!-- SECCIÓN DE PRODUCTOS -->
+    <section class="productos">
+        <div class="card">
+            <img src="bullss.jpg" alt="">
+            <div class="card-titulo"><h3>Camiseta Chicago Bulls</h3></div>
+            <div class="card-descripcion">
+                <p>$90.000</p>
+                <button class="btn-comprar" data-nombre="Camiseta Chicago Bulls" data-precio="90000">Comprar</button>
+            </div>
+        </div>
+        <div class="card ">
+            <img src="celtic.jpg" alt="">
+            <div class="card-titulo"><h3>Camiseta Boston Celtics</h3></div>
+            <div class="card-descripcion">
+                <p>$120.000</p>
+                <button class="btn-comprar" data-nombre="Camiseta Boston Celtics" data-precio="120000">Comprar</button>
+            </div>
+        </div>
+        <div class="card">
+            <img src="new york.jpg" alt="">
+            <div class="card-titulo"><h3>Camiseta New York Knicks</h3></div>
+            <div class="card-descripcion">
+                <p>$90.000</p>
+                <button class="btn-comprar" data-nombre="Camiseta New York Knicks" data-precio="90000">Comprar</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="productos">
+        <div class="card">
+            <img src="nuggets.avif" alt="">
+            <div class="card-titulo"><h3>Camiseta Denver Nuggets</h3></div>
+            <div class="card-descripcion">
+                <p>$80.000</p>
+                <button class="btn-comprar" data-nombre="Camiseta Denver Nuggets" data-precio="80000">Comprar</button>
+            </div>
+        </div>
+        <div class="card">
+            <img src="newyork2.jpg" alt="">
+            <div class="card-titulo"><h3>Camiseta New York Knicks (Ed. Especial)</h3></div>
+            <div class="card-descripcion">
+                <p>$110.000</p>
+                <button class="btn-comprar" data-nombre="Camiseta Knicks Especial" data-precio="110000">Comprar</button>
+            </div>
+        </div>
+        <div class="card">
+            <img src="warriors.webp" alt="">
+            <div class="card-titulo"><h3>Camiseta Golden State Warriors</h3></div>
+            <div class="card-descripcion">
+                <p>$110.000</p>
+                <button class="btn-comprar" data-nombre="Camiseta Warriors" data-precio="110000">Comprar</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; NBA STORE - Todos los derechos reservados
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-x"></i></a>
+            <a href="https://www.instagram.com/nba/" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+     <script>
+    const fadeElements = document.querySelectorAll(".fade");
+
+    function checkScroll() {
+      fadeElements.forEach((el, index) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          // delay escalonado según posición
+          el.style.transitionDelay = `${index * 0.2}s`;
+          el.classList.add("visible");
+        }
+      });
+    }
+
+    window.addEventListener("scroll", checkScroll);
+    window.addEventListener("load", checkScroll);
+  </script>
+</body>
+</html>

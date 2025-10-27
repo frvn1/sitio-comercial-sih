@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - NBA STORE</title>
+    <link rel="stylesheet" href="estilo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>NBA STORE</h1>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="nosotros.html">Nosotros</a>
+            <a href="contacto.html" class="active">Contacto</a>
+            <div class="carrito-icono" id="carrito-btn">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="contador-carrito">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CARRITO -->
+    <div class="carrito" id="carrito">
+        <h3>🛒 Tu carrito</h3>
+        <div id="lista-carrito"></div>
+        <p id="total">Total: $0</p>
+        <button id="vaciar-carrito">Vaciar carrito</button>
+        <button id="cerrar-carrito">Cerrar</button>
+    </div>
+
+    <section class="contacto-container">
+        <div class="contact-card">
+            <h2>Contáctanos</h2>
+            <p>¿Tenés dudas, sugerencias o querés hacer un pedido especial? Escribinos y te responderemos a la brevedad 🏀</p>
+
+            <form class="formulario" id="form-contacto">
+                <div class="input-group">
+                    <input type="text" id="nombre" required>
+                    <label for="nombre">Nombre</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="email" id="email" required>
+                    <label for="email">Correo</label>
+                </div>
+
+                <div class="input-group">
+                    <textarea id="mensaje" rows="5" required></textarea>
+                    <label for="mensaje">Mensaje</label>
+                </div>
+
+                <button type="submit" class="btn-enviar">Enviar</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        &copy; NBA STORE - Todos los derechos reservados
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-x"></i></a>
+            <a href="https://www.instagram.com/nba/" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        // Animación de entrada
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.querySelector(".contact-card");
+            form.classList.add("show");
+        });
+
+        // Mensaje de agradecimiento
+        const formulario = document.getElementById("form-contacto");
+        formulario.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const nombre = document.getElementById("nombre").value;
+            alert(`Gracias por contactarte, ${nombre}! 🏀\nTe responderemos pronto.`);
+            formulario.reset();
+        });
+    </script>
+</body>
+</html>
